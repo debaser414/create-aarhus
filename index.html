@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CREATE Aarhus</title>
+  <meta name="claude:search" content="CREATE Aarhus, a scroll-driven experience site about three places in Aarhus where you can walk in and make things: UKH, Godsbanen and MakerLab at Dokk1. Overlapping riso-like colours, black bars, an etched logo, photo slideshows and a menu for each place.">
+  <meta name="description" content="Three places in Aarhus where you can walk in and create: UKH, Godsbanen and MakerLab at Dokk1.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SCROLL STOPS
+     Four empty screens. They only give the page something to scroll through.
+     js/main.js looks at which stop we are on and plays the matching scene. -->
+<div class="stops" aria-hidden="true">
+  <div class="stop" id="start"></div>
+  <div class="stop" id="ukh"></div>
+  <div class="stop" id="godsbanen"></div>
+  <div class="stop" id="makerlab"></div>
+</div>
+
+<!-- STAGE
+     Stays fixed on the screen. Everything you see lives in here.
+     data-shapes  = where the coloured shapes are (see "SHAPES" in style.css)
+     data-palette = which colours they have -->
+<main class="stage" data-shapes="off" data-palette="ukh">
+
+  <div class="shapes" aria-hidden="true">
+    <div class="shape a"></div>
+    <div class="shape b"></div>
+    <div class="shape c"></div>
+    <div class="shape d"></div>
+  </div>
+
+  <!-- 1. HERO -->
+  <header class="scene hero" data-scene="start">
+    <div class="bar bar-top"></div>
+    <div class="bar bar-bottom"></div>
+
+    <h1 class="logo" aria-label="CREATE Aarhus">
+      <svg viewBox="0 0 554 244" aria-hidden="true">
+        <!-- CREATE -->
+        <path d="M76.607 23.797C73.407 21.597 69.557 19.847 65.057 18.547C60.657 17.147 55.607 16.447 49.907 16.447C44.507 16.447 39.857 17.297 35.957 18.997C32.157 20.697 29.057 23.097 26.657 26.197C24.257 29.297 22.457 33.047 21.257 37.447C20.157 41.747 19.607 46.547 19.607 51.847C19.607 63.947 22.157 73.097 27.257 79.297C32.457 85.497 39.907 88.597 49.607 88.597C55.607 88.597 61.057 87.697 65.957 85.897C70.957 84.097 75.057 81.897 78.257 79.297L82.757 94.147C78.757 96.547 73.907 98.697 68.207 100.597C62.607 102.397 56.257 103.297 49.157 103.297C40.957 103.297 33.857 101.947 27.857 99.247C21.857 96.547 16.857 92.897 12.857 88.297C8.957 83.697 6.057 78.397 4.157 72.397C2.257 66.297 1.307 59.847 1.307 53.047C1.307 45.947 2.357 39.297 4.457 33.097C6.557 26.897 9.657 21.497 13.757 16.897C17.957 12.197 23.107 8.497 29.207 5.797C35.407 3.097 42.607 1.747 50.807 1.747C56.207 1.747 61.607 2.347 67.007 3.547C72.407 4.647 77.057 6.197 80.957 8.197L76.607 23.797ZM135.996 59.197C134.896 59.197 133.746 59.197 132.546 59.197C131.446 59.197 130.246 59.147 128.946 59.047V101.497H111.696V2.497C113.296 2.397 115.096 2.297 117.096 2.197C119.196 2.097 121.296 2.047 123.396 2.047C125.496 1.947 127.446 1.897 129.246 1.897C131.146 1.797 132.646 1.747 133.746 1.747C146.546 1.747 156.296 4.197 162.996 9.097C169.696 13.897 173.046 20.947 173.046 30.247C173.046 36.147 171.596 41.447 168.696 46.147C165.796 50.847 160.946 54.347 154.146 56.647L190.446 101.497H170.496L135.996 59.197ZM135.246 16.147C134.446 16.147 133.496 16.147 132.396 16.147C131.296 16.147 130.146 16.197 128.946 16.297V44.797H138.246C143.646 44.797 147.746 43.447 150.546 40.747C153.346 38.047 154.746 34.197 154.746 29.197C154.746 24.697 153.346 21.397 150.546 19.297C147.846 17.197 142.746 16.147 135.246 16.147ZM260.413 56.497H230.413V86.497H273.463V101.497H213.163V2.497H270.463V17.497H230.413V41.497H260.413V56.497ZM385.708 101.497H366.958L355.708 72.697H318.358L308.158 101.497H290.158L328.558 2.497H343.408L385.708 101.497ZM323.158 59.197H350.308L336.058 22.747L323.158 59.197ZM465.07 17.497H436.42V101.497H419.169V17.497H390.519V2.497H465.07V17.497ZM539.179 56.497H509.179V86.497H552.229V101.497H491.929V2.497H549.229V17.497H509.179V41.497H539.179V56.497Z"/>
+        <!-- AARHUS and the line under it, as one shape -->
+        <path fill-rule="evenodd" d="M409.891 195.832C409.891 204.932 411.991 211.482 416.191 215.482C420.391 219.382 426.241 221.332 433.741 221.332C441.241 221.332 447.091 219.382 451.291 215.482C455.591 211.482 457.741 204.932 457.741 195.832V135.232H474.241V199.432C474.241 204.332 473.441 208.982 471.841 213.382C470.241 217.782 467.741 221.682 464.341 225.082C461.139 228.284 456.995 230.875 451.909 232.853L430.13 244H1.4L5.194 234.232H5.193L43.593 135.232H58.443L99.097 230.38H111.376L148.282 135.232H163.132L203.786 230.38H216.972V135.232C218.572 135.132 220.372 135.032 222.372 134.932C224.472 134.832 226.572 134.782 228.672 134.782C230.772 134.682 232.722 134.632 234.522 134.632Q237.372 134.482 239.022 134.482C251.822 134.482 261.572 136.932 268.272 141.832C274.972 146.632 278.322 153.682 278.322 162.982C278.322 168.882 276.872 174.182 273.972 178.882C271.072 183.582 266.222 187.082 259.422 189.382L292.604 230.38H298.939V135.232H316.189V175.732H363.589V135.232H380.839V230.38H408.808C406.136 228.854 403.797 227.088 401.791 225.082C398.591 221.682 396.241 217.782 394.741 213.382C393.341 208.982 392.641 204.332 392.641 199.432V135.232H409.891ZM501.552 159.082C501.552 161.182 502.002 162.982 502.902 164.482C503.902 165.982 505.252 167.282 506.952 168.382C508.652 169.482 510.652 170.532 512.952 171.532C515.352 172.432 518.002 173.382 520.902 174.382C524.502 175.682 528.052 177.182 531.552 178.882C535.152 180.482 538.352 182.532 541.152 185.032C544.052 187.432 546.402 190.432 548.202 194.032C550.002 197.632 550.902 201.982 550.902 207.082C550.902 212.482 549.902 217.032 547.902 220.732C546.002 224.432 543.402 227.432 540.102 229.732C536.802 231.932 533.002 233.532 528.702 234.532C524.402 235.532 519.952 236.032 515.352 236.032C508.752 236.032 502.552 235.232 496.752 233.632C491.052 232.032 486.152 230.082 482.052 227.782L486.552 211.582C490.352 214.482 494.552 216.882 499.152 218.782C503.852 220.682 509.202 221.632 515.202 221.632C521.602 221.632 526.252 220.532 529.152 218.332C532.052 216.032 533.502 212.982 533.502 209.182C533.502 206.282 532.802 203.832 531.402 201.832Q529.302 198.682 526.152 196.582C524.052 195.082 521.802 193.882 519.402 192.982Q515.952 191.632 513.252 190.732Q508.452 189.232 503.502 187.132C500.202 185.732 497.152 183.932 494.352 181.732C491.552 179.432 489.252 176.582 487.452 173.182C485.752 169.782 484.902 165.532 484.902 160.432C484.902 155.632 485.702 151.582 487.302 148.282C489.002 144.982 491.252 142.332 494.052 140.332C496.952 138.232 500.302 136.732 504.102 135.832C508.002 134.932 512.202 134.482 516.702 134.482Q524.952 134.482 532.602 136.132C537.802 137.232 542.152 138.582 545.652 140.182L541.602 156.082C539.802 154.882 537.852 153.832 535.752 152.932C533.652 152.032 531.452 151.282 529.152 150.682C526.952 150.082 524.702 149.632 522.402 149.332C520.202 148.932 518.102 148.732 516.102 148.732C511.602 148.732 508.052 149.582 505.452 151.282C502.852 152.982 501.552 155.582 501.552 159.082ZM363.589 230.38V190.732H316.189V230.38H363.589ZM80.488 230.38 70.743 205.432H33.393L24.557 230.38H80.488ZM185.177 230.38 175.432 205.432H138.082L129.246 230.38H185.177ZM241.272 191.932H237.822C236.722 191.932 235.522 191.882 234.222 191.782V230.38H272.63ZM240.522 148.882H237.672C236.572 148.882 235.422 148.932 234.222 149.032V177.532H243.522C248.922 177.532 253.022 176.182 255.822 173.482C258.622 170.782 260.022 166.932 260.022 161.932C260.022 157.432 258.622 154.132 255.822 152.032C253.122 149.932 248.022 148.882 240.522 148.882ZM38.193 191.932H65.343L51.093 155.482ZM142.882 191.932H170.032L155.782 155.482Z"/>
+      </svg>
+      <span class="logo-line"></span>
+      <span class="slab"></span>
+    </h1>
+
+    <div class="intro">
+      <p>three places in Aarhus where you can walk in and <strong>create</strong></p>
+      <a class="scroll-cue" href="#ukh">
+        <span>(swipe)</span>
+        <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="42"/><path d="M45 23V66M28 50L45 67L62 50"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. UKH -->
+  <article class="scene place ukh" data-scene="ukh">
+    <div class="scenery">
+      <div class="bar bar-top"></div>
+      <div class="bar bar-bottom"></div>
+      <h2 class="name" aria-label="UKH"><span>U</span><span>K</span><span>H</span></h2>
+    </div>
+    <div class="photo fade"></div>
+
+    <section class="chapter">
+      <p class="lead fade">the cultural house for young (15&#8288;–&#8288;30) people who want to create</p>
+      <p class="fact from-right"><strong>FREE</strong> TO WALK IN</p>
+      <button class="cta see-more from-right">SEE MORE <svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg></button>
+    </section>
+
+    <section class="info">
+      <div class="menu">
+        <button class="menu-button" aria-expanded="false"><span class="menu-label">About</span><svg class="chevron" viewBox="0 0 56 34" aria-hidden="true"><path d="M5 5L28 28L51 5"/></svg></button>
+        <ul class="menu-list"></ul>
+      </div>
+      <div class="text" tabindex="0"></div>
+      <button class="cta back from-right"><svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg> BACK</button>
+    </section>
+  </article>
+
+  <!-- 3. GODSBANEN -->
+  <article class="scene place godsbanen" data-scene="godsbanen">
+    <div class="photo fade"></div>
+    <!-- The two lines: they fill the bottom, leave on the right, and come back in at the top -->
+    <div class="top-row">
+      <div class="name-window"><h2 class="name">GODSBANEN</h2></div>
+      <div class="lines lines-top"></div>
+    </div>
+    <div class="bottom-row">
+      <div class="lines lines-bottom"></div>
+    </div>
+
+    <section class="chapter">
+      <p class="lead fade">open workshops to create with the elements</p>
+      <p class="fact from-right">FROM <strong>40KR</strong> PER HOUR <small>(capped at 140kr max)</small></p>
+      <button class="cta see-more from-right">SEE MORE <svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg></button>
+    </section>
+
+    <section class="info">
+      <div class="menu">
+        <button class="menu-button" aria-expanded="false"><span class="menu-label">About</span><svg class="chevron" viewBox="0 0 56 34" aria-hidden="true"><path d="M5 5L28 28L51 5"/></svg></button>
+        <ul class="menu-list"></ul>
+      </div>
+      <div class="text" tabindex="0"></div>
+      <button class="cta back from-right"><svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg> BACK</button>
+    </section>
+  </article>
+
+  <!-- 4. MAKERLAB -->
+  <article class="scene place makerlab" data-scene="makerlab">
+    <div class="panel"></div>
+    <div class="photo fade"></div>
+    <div class="title-box">
+      <h2 class="name"><span>MakerLab</span><span>dokk1</span></h2>
+    </div>
+
+    <section class="chapter">
+      <p class="lead fade">the lab to make <strong>anything</strong></p>
+      <p class="fact from-right"><strong>FREE</strong> TO USE, ONLY PAY FOR MATERIALS</p>
+      <button class="cta see-more from-right">SEE MORE <svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg></button>
+    </section>
+
+    <section class="info">
+      <div class="menu">
+        <button class="menu-button" aria-expanded="false"><span class="menu-label">About</span><svg class="chevron" viewBox="0 0 56 34" aria-hidden="true"><path d="M5 5L28 28L51 5"/></svg></button>
+        <ul class="menu-list"></ul>
+      </div>
+      <div class="text" tabindex="0"></div>
+      <button class="cta back from-right"><svg class="arrow" viewBox="0 0 94 50" aria-hidden="true"><path d="M3 25H88M66 4L88 25L66 46"/></svg> BACK</button>
+    </section>
+  </article>
+
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
